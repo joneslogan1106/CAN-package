@@ -1,0 +1,49 @@
+# CAN Socket Configuration
+socket:
+  interface_name: "can0"  # CAN interface name (use "vcan0" for virtual CAN testing)
+  receive_timeout_ms: 1000
+  loopback: false
+  recv_own_msgs: false
+  enable_canfd: false
+  socket_buffer_size: 65536
+  enable_timestamps: true
+
+# Protocol Configuration
+protocols:
+  - name: "canopen"
+    type: "CANopen"
+    enabled: true
+    config:
+      node_id: 1
+      enable_pdo: true
+      enable_sdo: true
+      enable_nmt: true
+      enable_heartbeat: true
+
+  - name: "ctre"
+    type: "CTRE"
+    enabled: true
+    config:
+      device_ids: [1, 2, 3, 4]
+      enable_status_frames: true
+      enable_control_frames: true
+      status_frame_period_ms: 20
+
+  - name: "internal"
+    type: "Internal"
+    enabled: true
+    config:
+      handled_ids: [0x100, 0x101, 0x102, 0x103, 0x104]
+      use_extended_ids: false
+      base_id: 0x100
+      node_id: 0
+
+# Mirror Configuration (for polling-based access)
+mirror:
+  enabled: true
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARN, ERROR
+  log_raw_frames: false
+  log_decoded_messages: true

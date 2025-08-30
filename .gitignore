@@ -1,0 +1,55 @@
+# Build directories
+build/
+build-*/
+cmake-build-*/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Compiled binaries
+*.o
+*.so
+*.a
+*.exe
+
+# Generated files
+generated/decoders/
+generated/encoders/
+generated/decoded_message_variant.hpp
+
+# Log files
+*.log
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+
+# Documentation build
+docs/_build/
+docs/html/
+docs/latex/
+
+# Test results
+Testing/
+test_results/
+*.xml
+
+# Package files
+*.deb
+*.rpm
+*.tar.gz
+*.zip
